@@ -1,3 +1,4 @@
+
 name: CI Pipeline
 
 on:
@@ -9,6 +10,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout du code
         uses: actions/checkout@v4
@@ -24,16 +26,3 @@ jobs:
 
       - name: Exécuter les tests
         run: npm test
-Ajouter des étapes de rapport
-Vous pouvez ajouter des étapes pour générer des rapports de tests :
-
-- name: Exécuter les tests avec rapport
-  run: |
-    npm test -- --reporter=verbose
-    echo "Tests exécutés avec succès"
-Conditionner l'exécution des tests
-Vous pouvez exécuter les tests uniquement si certaines conditions sont remplies :
-
-- name: Exécuter les tests
-  if: github.event_name == 'push'
-  run: npm test
